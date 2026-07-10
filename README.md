@@ -1,50 +1,65 @@
-# Welcome to your Expo app 👋
+# Pokédex — React Native Expo
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil Pokédex desarrollada con **React Native** y **Expo SDK 54**. Consulta Pokémon desde la [PokeAPI](https://pokeapi.co/) y los muestra con una interfaz moderna y gradientes dinámicos según su tipo.
 
-## Get started
+## ✨ Funcionalidades
 
-1. Install dependencies
+- **Listado de Pokémon** — Obtiene los primeros 9 Pokémon desde la PokeAPI y los presenta en una vista scrollable con tarjetas.
+- **Gradientes por tipo** — Cada tarjeta muestra un fondo degradado cuyo color varía según el tipo del Pokémon (planta, fuego, agua, veneno, bicho, volador).
+- **Sprites shiny** — Muestra las imágenes frontal y trasera en versión shiny de cada Pokémon.
+- **Navegación por router** — Uso de **Expo Router** con enlace a una pantalla de detalle con presentación `formSheet` (detentes anclados en 30%, 50% y 80%).
+- **Badges de tipo** — Etiquetas visuales semitransparentes que indican los tipos de cada Pokémon.
+- **Arquitectura moderna** — Proyecto configurado con **TypeScript**, **New Architecture** habilitada y **React Compiler** experimental activado.
 
-   ```bash
-   npm install
-   ```
+## 🛠 Tecnologías
 
-2. Start the app
+| Tecnología | Versión |
+|---|---|
+| [React Native](https://reactnative.dev/) | 0.81.5 |
+| [Expo](https://expo.dev/) (SDK) | 54 |
+| [Expo Router](https://docs.expo.dev/router/introduction/) | 6.x (file-based routing) |
+| [TypeScript](https://www.typescriptlang.org/) | 5.9 |
+| [expo-linear-gradient](https://docs.expo.dev/versions/latest/sdk/linear-gradient/) | Gradientes en tarjetas |
+| [expo-haptics](https://docs.expo.dev/versions/latest/sdk/haptics/) | Retroalimentación háptica |
+| [react-native-reanimated](https://docs.swmansion.com/react-native-reanimated/) | Animaciones fluidas |
+| [react-native-gesture-handler](https://docs.swmansion.com/react-native-gesture-handler/) | Gestos nativos |
+| [PokeAPI](https://pokeapi.co/) | API pública de datos Pokémon |
+| [pnpm](https://pnpm.io/) | Gestor de paquetes |
 
-   ```bash
-   npx expo start
-   ```
+## 📁 Estructura del proyecto
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+pokedex/
+├── app/
+│   ├── _layout.tsx      — Layout raíz con Stack navigator
+│   ├── index.tsx         — Pantalla principal (listado de Pokémon)
+│   └── details.tsx       — Pantalla de detalle (formSheet)
+├── assets/
+│   └── images/           — Iconos, splash, favicon
+├── app.json              — Configuración de Expo
+├── tsconfig.json         — Configuración de TypeScript
+├── eslint.config.js      — ESLint con configuración de Expo
+└── package.json          — Dependencias y scripts
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🚀 Cómo ejecutar
 
-## Learn more
+```bash
+# Instalar dependencias
+pnpm install
 
-To learn more about developing your project with Expo, look at the following resources:
+# Iniciar el servidor de desarrollo
+npx expo start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Escanear el código QR con **Expo Go** o abrir en un emulador Android / iOS.
 
-## Join the community
+## 📱 Scripts disponibles
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+| Comando | Descripción |
+|---|---|
+| `pnpm start` | Inicia el servidor de desarrollo |
+| `pnpm android` | Abre en Android |
+| `pnpm ios` | Abre en iOS |
+| `pnpm web` | Abre en navegador web |
+| `pnpm lint` | Ejecuta ESLint |
